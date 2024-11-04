@@ -32,6 +32,20 @@ value = 'some string'; // OK
 value = true; // CE
 ```
 
+```
+function lengthOrValue(myParam: number | string): number {
+    let result: number = typeof(myParam) === 'number' ? myParam : myParam.length;
+
+    return result;
+}
+
+console.log(lengthOrValue(5));
+console.log(lengthOrValue('Hello there!!'));
+```
+Result:
+![image](https://github.com/user-attachments/assets/f8e911f1-2d56-47b6-9f07-c71a42616eac)
+
+
 ## Intersection type
 A new type that is a combination of the types specified.
 Use `&` to specify the types.
@@ -42,15 +56,9 @@ Use `&` to specify the types.
 Syntax:  
 `{ .. }`
 
-```
-function lengthOrValue(myParam: number | string): number {
-  if (typof(myparam) === 'number' {
-    return myParam;
-  } else {
-    return myParam.length
-  }
-}
-```
+Sample:
+![image](https://github.com/user-attachments/assets/c3b2bfd8-6766-421d-a6a7-dfbabad79256)
+NOTE: this is anonymous class in Java.
 
 # tsconfig.json
 - Stores compiler options and files to be compiled in a typescript project.
@@ -66,6 +74,7 @@ function lengthOrValue(myParam: number | string): number {
   "exclude": ["node_modules"]
   }
   ```
+-- You can then just compile it with `tsc`
 
 
 # Use of template string (``) and string interpolation (${})  
@@ -93,7 +102,18 @@ This will create .js file that you can run with syntax `node <file_name.js>`:
 
 # Generics
 
-# Interfaces
+# Classes & Interfaces
+## Interfaces
+- Can include ***optional*** members using ***?*** syntax
+- Just like in Java mostly: inherit with 'extends', etc
+Samples:
+![image](https://github.com/user-attachments/assets/3d21f445-746b-43ce-8071-63c835623998)
+NOTE: object literal is used on line 8.
+
+![image](https://github.com/user-attachments/assets/9be1cb02-6181-40c7-84e8-6f5bc88fd845)
+Result:
+![image](https://github.com/user-attachments/assets/37d5725d-9e72-48cc-8e5b-39ad5bf49bfe)
+NOTE: `tsc` knows which to compile due to configuration in tsconfig.json (see [above section](#tsconfig.json)).
 
 # Decorators (annotations in Java)
 
